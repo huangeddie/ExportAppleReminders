@@ -1,5 +1,5 @@
 import XCTest
-@testable import JodoLib
+@testable import ExportAppleRemindersLib
 
 final class ModelsTests: XCTestCase {
     func testReminderEncodesToExpectedJSON() throws {

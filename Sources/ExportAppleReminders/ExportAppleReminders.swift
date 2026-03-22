@@ -1,9 +1,9 @@
 import EventKit
 import Foundation
-import JodoLib
+import ExportAppleRemindersLib
 
 @main
-struct Jodo {
+struct ExportAppleReminders {
     static func main() async {
         let store = EKEventStore()
 
@@ -71,5 +71,50 @@ struct Jodo {
         }
         let reminderCount = lists.reduce(0) { $0 + countReminders($1.reminders) }
         print("Exported \(reminderCount) reminders from \(lists.count) lists to \(outputPath)")
+
+        func filterIncomplete(_ reminders: [ExportedReminder]) -> [ExportedReminder] {
+            reminders.compactMap { r in
+                let filteredSubtasks = filterIncomplete(r.subtasks)
+                guard !r.isCompleted else { return nil }
+                return ExportedReminder(
+                    title: r.title, notes: r.notes, isCompleted: r.isCompleted,
+                    priority: r.priority, dueDate: r.dueDate,
+                    completionDate: r.completionDate, creationDate: r.creationDate,
+                    lastModifiedDate: r.lastModifiedDate, recurrenceRules: r.recurrenceRules,
+                    subtasks: filteredSubtasks, url: r.url, location: r.location,
+                    alarms: r.alarms
+                )
+            }
+        }
+
+        let incompleteLists = lists.map { list in
+            ExportedList(title: list.title, id: list.id, color: list.color,
+                         reminders: filterIncomplete(list.reminders))
+        }.filter { !$0.reminders.isEmpty }
+
+        let incompleteExport = ExportData(
+            exportedAt: formatter.string(from: Date()),
+            lists: incompleteLists
+        )
+
+        let incompleteData: Data
+        do {
+            incompleteData = try encoder.encode(incompleteExport)
+        } catch {
+            fputs("Error encoding JSON: \(error)\n", stderr)
+            exit(1)
+        }
+
+        let incompletePath = (NSHomeDirectory() as NSString).appendingPathComponent("Desktop/reminders-incomplete.json")
+
+        do {
+            try incompleteData.write(to: URL(fileURLWithPath: incompletePath))
+        } catch {
+            fputs("Error writing file: \(error)\n", stderr)
+            exit(1)
+        }
+
+        let incompleteCount = incompleteLists.reduce(0) { $0 + countReminders($1.reminders) }
+        print("Exported \(incompleteCount) incomplete reminders from \(incompleteLists.count) lists to \(incompletePath)")
     }
 }

@@ -1,5 +1,5 @@
 import XCTest
-@testable import JodoLib
+@testable import ExportAppleRemindersLib
 
 final class SubtaskNestingTests: XCTestCase {
     func testFlatRemindersWithNoParents_returnedAsIs() {

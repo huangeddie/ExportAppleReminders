@@ -1,6 +1,6 @@
 import XCTest
 import CoreGraphics
-@testable import JodoLib
+@testable import ExportAppleRemindersLib
 
 final class ColorUtilsTests: XCTestCase {
     private func sRGBColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat = 1.0) -> CGColor {

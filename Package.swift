@@ -2,25 +2,25 @@
 import PackageDescription
 
 let package = Package(
-    name: "Jodo",
+    name: "ExportAppleReminders",
     platforms: [.macOS(.v14)],
     targets: [
         .target(
-            name: "JodoLib",
-            path: "Sources/JodoLib",
+            name: "ExportAppleRemindersLib",
+            path: "Sources/ExportAppleRemindersLib",
             linkerSettings: [
                 .linkedFramework("EventKit")
             ]
         ),
         .executableTarget(
-            name: "Jodo",
-            dependencies: ["JodoLib"],
-            path: "Sources/Jodo"
+            name: "ExportAppleReminders",
+            dependencies: ["ExportAppleRemindersLib"],
+            path: "Sources/ExportAppleReminders"
         ),
         .testTarget(
-            name: "JodoTests",
-            dependencies: ["JodoLib"],
-            path: "Tests/JodoTests"
+            name: "ExportAppleRemindersTests",
+            dependencies: ["ExportAppleRemindersLib"],
+            path: "Tests/ExportAppleRemindersTests"
         )
     ]
 )
