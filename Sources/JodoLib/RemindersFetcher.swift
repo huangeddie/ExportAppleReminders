@@ -57,11 +57,11 @@ public func requestRemindersAccess(_ store: EKEventStore) async throws {
     }
 }
 
-public enum ExporterError: Error, CustomStringConvertible {
+public enum ExporterError: Error, LocalizedError {
     case accessDenied
     case fetchFailed(String)
 
-    public var description: String {
+    public var errorDescription: String? {
         switch self {
         case .accessDenied:
             return "Reminders access denied. Grant access in System Settings > Privacy & Security > Reminders."

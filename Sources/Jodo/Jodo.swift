@@ -11,7 +11,7 @@ struct Jodo {
             try await requestRemindersAccess(store)
         } catch {
             fputs("Error: \(error)\n", stderr)
-            _Exit(1)
+            exit(1)
         }
 
         let formatter = ISO8601DateFormatter()
@@ -22,7 +22,7 @@ struct Jodo {
             allReminders = try await fetchAllReminders(store)
         } catch {
             fputs("Error: \(error)\n", stderr)
-            _Exit(1)
+            exit(1)
         }
 
         let calendars = store.calendars(for: .reminder)
@@ -54,7 +54,7 @@ struct Jodo {
             jsonData = try encoder.encode(export)
         } catch {
             fputs("Error encoding JSON: \(error)\n", stderr)
-            _Exit(1)
+            exit(1)
         }
 
         let outputPath = (NSHomeDirectory() as NSString).appendingPathComponent("Desktop/reminders-export.json")
@@ -63,7 +63,7 @@ struct Jodo {
             try jsonData.write(to: URL(fileURLWithPath: outputPath))
         } catch {
             fputs("Error writing file: \(error)\n", stderr)
-            _Exit(1)
+            exit(1)
         }
 
         func countReminders(_ reminders: [ExportedReminder]) -> Int {
